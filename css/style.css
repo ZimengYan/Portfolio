@@ -1,0 +1,183 @@
+:root{--plum:#1f4e5a;--plum-2:#173d47;--pink:#ffcf8b;--text:#fdf4fb;--paper:#f1eee7;--ink:#1c1b1a;--rule:#bdb8ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--plum);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+.langs{position:fixed;top:16px;right:16px;z-index:10;display:flex;gap:4px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0004}
+.langs button{border:0;background:none;color:#6b6b73;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px}
+.langs button[aria-pressed=true]{background:#2b2d3a;color:#fff}
+
+.scroll-hint{position:absolute;bottom:28px;width:100%;text-align:center;letter-spacing:.25em;text-transform:uppercase;font-size:12px;opacity:.7}
+.role{color:var(--pink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tagline{font-family:'Source Serif 4',serif;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid #ffffff55;background:none;text-decoration:none;font-weight:600;font-size:14px}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--plum)}
+
+.news{padding:72px 16px;scroll-margin-top:20px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:32px}
+.filters button{padding:11px 26px;border-radius:999px;border:1px solid #ffffff40;background:var(--plum-2);font-size:18px}
+.filters button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#17262b}
+.paper{max-width:1120px;margin:auto;background:var(--paper);color:var(--ink);padding:clamp(18px,4vw,48px);box-shadow:0 2px 0 #d9d5cc,0 6px 0 #e8e5de,0 8px 0 #cbc7bd,0 30px 60px #0008}
+.masthead{text-align:center;font:900 clamp(1.8rem,6vw,4.2rem)/1.15 'Playfair Display',serif;text-transform:uppercase;border-block:3px solid var(--ink);padding:8px 0}
+.strip{height:8px;border-bottom:1px solid var(--ink);margin-bottom:28px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--rule)}
+.story{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px 16px;border:0;background:var(--paper);color:var(--ink);text-align:left}
+.story .title{font:800 1.3rem/1.25 'Playfair Display',serif}
+.story:hover .title{text-decoration:underline;text-underline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.thumb{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;background:#d6d2c8 radial-gradient(#8d887d 1px,transparent 1.4px) 0 0/6px 6px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{background:var(--paper);padding:3px 8px;margin:6px;text-align:center;font:600 12px/1.3 'Source Serif 4',serif}
+.story .thumb img{filter:grayscale(1)}
+.meta{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--rule);padding-left:12px;font:14px/1.35 'Source Serif 4',serif;overflow-wrap:anywhere}
+.meta strong{font:800 1.5rem/1 'Playfair Display',serif;border-bottom:1px solid var(--rule);padding-bottom:6px}
+
+dialog{margin:auto;border:0;border-radius:20px;max-height:92vh;width:min(760px,calc(100% - 24px));box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#0b1c21cc}
+body:has(dialog[open]){overflow:hidden}
+.close{float:right;margin:12px;width:38px;height:38px;border-radius:50%;border:0;background:#0000000f;font-size:24px;line-height:1}
+.article{background:#fff;color:var(--ink)}
+.article-body{clear:both;padding:0 clamp(18px,5vw,56px) 44px}
+.a-kicker{color:#1f4e5a;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.a-title{font:800 clamp(1.6rem,4.5vw,2.5rem)/1.18 'Playfair Display',serif;margin:10px 0 14px;transform-origin:top left}
+.a-meta{color:#666;font-size:14px;border-bottom:1px solid #ddd;padding-bottom:14px}
+.a-photo{margin:22px 0;aspect-ratio:16/9;border-radius:10px}
+.a-summary{font:1.15rem/1.7 'Source Serif 4',serif;margin-bottom:22px}
+.a-summary:empty{display:none}
+
+.contact{width:min(500px,calc(100% - 24px));background:var(--plum-2);color:var(--text);border:1px solid #ffffff33}
+.contact .close{color:var(--text);background:#ffffff14}
+.contact form{padding:28px;display:grid;gap:12px}
+.contact label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.contact input,.contact textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ffffff40;background:var(--plum);font-weight:400;resize:vertical}
+.contact [aria-invalid=true]{border-color:#ffb4a8}
+.contact small{color:#ffc2b8;font-weight:500}
+.contact small:empty{display:none}
+.honey{position:absolute;left:-9999px}
+
+.about{max-width:1120px;margin:auto;padding:24px 20px 96px;display:grid;grid-template-columns:1fr 1fr;gap:44px;scroll-margin-top:60px}
+.wide{grid-column:1/-1}
+.about h2{font:800 1.5rem 'Playfair Display',serif;border-bottom:1px solid #ffffff33;padding-bottom:8px;margin-bottom:16px}
+.about ul{list-style:none;display:grid;gap:10px}
+.timeline li{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.timeline time{color:var(--pink);font-weight:600;font-size:14px}
+.contacts{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+
+@media(max-width:700px){.about{grid-template-columns:1fr}.filters{gap:8px}.filters button{padding:8px 16px;font-size:15px}}
+
+/* Mobil: barra amb nom i foto a dalt a l'esquerra */
+.mini{position:fixed;top:16px;left:12px;z-index:9;display:none;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--plum-2);border:1px solid #ffffff33;font:800 14px 'Playfair Display',serif;text-decoration:none}
+.mini img{width:36px;height:36px;border-radius:50%}
+.mini.on{display:flex}
+
+/* Cada noticia, un diari diferent */
+.stories{max-width:1000px;margin:auto;gap:28px;background:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.story{--bg:#f1eee7;--f:'Playfair Display',serif;background:var(--bg);justify-content:flex-start;box-shadow:0 4px 0 #cbc7bd,0 18px 30px #0007}
+.story:nth-child(n) .title{font-family:var(--f)}
+.story .row{margin-top:auto}
+.row:has(.thumb[hidden]){grid-template-columns:1fr}
+.row:has(.thumb[hidden]) .meta{border:0;border-top:1px solid var(--rule);padding:10px 0 0}
+.thumb[hidden]{display:none}
+.p1{--bg:#f6e7d8}
+.p2{--bg:#fff}
+.p3{--bg:#e9e4d4}
+.p4{--bg:#e8edf0}
+.p5{--bg:#f7f3e3}
+.a-text{margin:22px 0;font:1.1rem/1.75 'Source Serif 4',serif;display:grid;gap:14px}
+.a-text .pending{color:#777;font-style:italic}
+/* El boto de tancar sempre visible */
+.article .close{float:none;position:sticky;top:0;display:block;margin-left:auto;background:#eee;z-index:2}
+.article-body{padding-top:0}
+
+/* Targetes: titol, foto (si n'hi ha), mes i any, mitja */
+.story .thumb{width:100%}
+.story .info{margin-top:auto;display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:8px;font:14px/1.5 'Source Serif 4',serif}
+.story .info time{font-weight:700}
+.story{border-top:4px solid var(--ink)}
+.story.p1{border-top:1px solid var(--ink)}
+.story.p2{border-top:10px solid var(--ink)}
+.story.p3{border-top:6px double var(--ink)}
+.story.p4{border-top:2px solid var(--ink)}
+.story.p5{border-top:0;border-left:5px solid var(--ink)}
+
+/* Contacte a la columna dreta */
+[hidden]{display:none!important}
+.contact{position:relative;width:auto;max-width:720px;margin:0 auto;padding:90px 16px 60px;background:none;border:0;min-height:100vh}
+.contact form{background:var(--plum-2);border:1px solid #ffffff26;border-radius:20px}
+.contact .close{top:100px;right:28px;color:var(--text);background:#ffffff1f}
+
+
+/* Reporting = amb serifa; Fixer = sense serifa */
+.story.reporting .title,.article.reporting .a-title{font-family:'Playfair Display',serif;font-weight:800}
+.story.fixer .title,.article.fixer .a-title{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.01em}
+
+/* Portada (mobil i versio base: tot en ordre, sense animacio) */
+.stage{position:relative;text-align:center;padding:84px 20px 32px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.big-name{font:900 clamp(2.6rem,7vw,6rem)/1.2 'Playfair Display',serif;white-space:nowrap}
+.intro,.scroll-hint,.name-slot{display:none}
+.panel{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:460px}
+.photo{width:170px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--pink)}
+main{position:relative}
+
+/* Portada animada (ordinador) */
+.animated .hero{height:85vh}
+.animated .stage{position:fixed;inset:0;display:block;padding:0;pointer-events:none;z-index:1;overflow:hidden}
+.animated .big-name{position:absolute;left:50%;top:16vh;margin:0;translate:-50% 0;transform-origin:center;z-index:3}
+.animated .intro{display:flex;flex-direction:column;align-items:center;gap:26px;position:absolute;left:0;right:0;margin:auto;width:min(760px,80vw);top:calc(16vh + clamp(5rem,10vw,9rem));z-index:2}
+.intro-text{font:clamp(1rem,2.3vh,1.3rem)/1.7 'Source Serif 4',serif}
+.animated .scroll-hint{display:block;position:absolute;bottom:24px}
+.animated .panel{position:absolute;left:0;top:0;width:340px;max-width:none;height:100%;padding:24px;justify-content:safe center;overflow-y:auto;visibility:hidden}
+.animated .name-slot{display:block;font:900 2.3rem/1.2 'Playfair Display',serif;white-space:nowrap}
+.animated .photo{width:min(180px,24vh)}
+.animated .tagline{font:1.05rem/1.6 'Source Serif 4',serif}
+.animated main{margin-left:340px;min-height:100vh}
+
+/* Contacte sense requadre */
+.contact form{background:none;border:0;border-radius:0;padding:0}
+.contact input,.contact textarea{background:var(--plum-2)}
+
+/* Sense animacio (mobil): el "Sobre mi" complet sota el nom */
+html:not(.animated) .intro{display:block;max-width:560px}
+html:not(.animated) .intro .btn,html:not(.animated) .panel .tagline{display:none}
+
+/* Fitxa de la noticia mes gran */
+dialog.article{width:min(1040px,calc(100% - 32px));height:90vh;max-height:90vh}
+.article .article-body{max-width:860px;margin:auto}
+
+/* Targeta: categoria + data, titol, mitja + idioma, llegir */
+.story{cursor:default;gap:14px}
+.story .top{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.3 Inter,sans-serif}
+.story .tag{flex:none;width:9.5rem;padding:5px 0;text-align:center;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--plum);color:#fff}
+.story.fixer .tag{background:none;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.story .title{border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:1.3rem;line-height:1.25}
+.story .title:hover{text-decoration:underline;text-underline-offset:3px}
+.story .info{align-items:flex-start;gap:8px}
+.story .read{font-weight:700;font-size:14px;color:var(--plum);text-decoration:none}
+.story .read:hover{text-decoration:underline}
+.story .top time::first-letter{text-transform:uppercase}
+.story .top time{display:block}
+
+.animated main.held{position:fixed;top:0;left:340px;right:0;margin:0}
+html{overflow-anchor:none}
+
+/* Totes les targetes amb el mateix format (el de Fixer); nomes canvia el color */
+.story,.story.p1,.story.p2,.story.p3,.story.p4,.story.p5{border:0;border-top:1px solid var(--ink)}
+.story.reporting{--bg:#ffffff}
+.story.fixer{--bg:#f0eee7}
+.story.reporting .tag,.story.fixer .tag{background:none;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.story.reporting .title,.story.fixer .title,.article.reporting .a-title,.article.fixer .a-title{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.01em}
+.article.fixer{background:#f0eee7}
+.story .title{text-decoration:none}
+.story .title:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Titols de les noticies: Lora */
+.story.reporting .title,.story.fixer .title,.article.reporting .a-title,.article.fixer .a-title{font-family:Lora,Georgia,serif;font-weight:600;letter-spacing:0}
+
+.direct li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
+.direct span{color:var(--pink);font-weight:600;font-size:14px}
+.about .direct a{text-decoration:none}

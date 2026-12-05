@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zimeng Yan · Journalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;800;900&family=Lora:wght@600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="ca">CA</button>
+  </nav>
+
+  <a class="mini" href="#news"><img class="mini-photo" alt=""><span data-name></span></a>
+
+  <header class="hero">
+    <div class="stage">
+      <h1 class="big-name" data-name></h1>
+      <div class="intro">
+        <p class="intro-text"></p>
+        <button type="button" class="btn primary" data-i18n="contact" data-contact></button>
+      </div>
+      <p class="scroll-hint"><span data-i18n="scroll"></span> ↓</p>
+      <div class="panel">
+        <div class="name-slot" aria-hidden="true" data-name></div>
+        <img class="photo" alt="">
+        <p class="role" data-i18n="role"></p>
+        <p class="tagline" data-i18n="tagline"></p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-contact data-i18n="contact"></button>
+          <a class="btn" href="#news" data-i18n="news"></a>
+          <a class="btn" href="#about" data-i18n="about"></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section id="contact" class="contact" hidden>
+    <form novalidate>
+      <h2 data-i18n="contact"></h2>
+      <label><span data-i18n="fName"></span><input name="name" autocomplete="name"><small></small></label>
+      <label><span data-i18n="fEmail"></span><input name="email" type="email" autocomplete="email"><small></small></label>
+      <label><span data-i18n="fCompany"></span><input name="company" autocomplete="organization"><small></small></label>
+      <label><span data-i18n="fMessage"></span><textarea name="message" rows="5"></textarea><small></small></label>
+      <input name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit" data-i18n="send"></button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+    <section id="news" class="news">
+      <div class="filters" role="group">
+        <button type="button" data-filter="All" data-i18n="All" aria-pressed="true"></button>
+        <button type="button" data-filter="Reporting" data-i18n="Reporting" aria-pressed="false"></button>
+        <button type="button" data-filter="Fixer" data-i18n="Fixer" aria-pressed="false"></button>
+      </div>
+      <div class="stories" id="stories"></div>
+    </section>
+
+    <section id="about" class="about"></section>
+  </main>
+
+  <dialog id="article" class="article">
+    <button type="button" class="close">×</button>
+    <div class="article-body">
+      <p class="a-kicker"></p>
+      <h2 class="a-title"></h2>
+      <p class="a-meta"></p>
+      <div class="a-photo thumb"></div>
+      <div class="a-text"></div>
+      <a class="btn primary a-link" target="_blank" rel="noopener" data-i18n="read"></a>
+    </div>
+  </dialog>
+
+
+  <script src="js/content.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
